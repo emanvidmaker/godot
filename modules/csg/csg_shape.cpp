@@ -54,7 +54,7 @@ void CSGShape3D::navmesh_parse_init() {
 		NavigationServer3D::get_singleton()->source_geometry_parser_set_callback(_navmesh_source_geometry_parser, _navmesh_source_geometry_parsing_callback);
 	}
 }
-
+		dirty = true;
 void CSGShape3D::navmesh_parse_source_geometry(const Ref<NavigationMesh> &p_navigation_mesh, Ref<NavigationMeshSourceGeometryData3D> p_source_geometry_data, Node *p_node) {
 	CSGShape3D *csgshape3d = Object::cast_to<CSGShape3D>(p_node);
 
@@ -220,6 +220,7 @@ void CSGShape3D::_make_dirty(bool p_parent_removing) {
 #ifndef PHYSICS_3D_DISABLED
 	if ((p_parent_removing || is_root_shape()) && !dirty) {
 		callable_mp(this, &CSGShape3D::update_shape).call_deferred(); // Must be deferred; otherwise, is_root_shape() will use the previous parent.
+		dirty = true;
 	}
 #endif // PHYSICS_3D_DISABLED
 
